@@ -631,10 +631,11 @@ class Course(CanvasObject):
             _kwargs=combine_kwargs(**kwargs),
         )
 
-        quiz_json = response.json()
-        quiz_json.update({"course_id": self.id})
+        response_json = response.json()
+        association_json = response_json.get("rubric_association", response_json)
+        association_json.update({"course_id": self.id})
 
-        return RubricAssociation(self._requester, quiz_json)
+        return RubricAssociation(self._requester, association_json)
 
     def delete(self, **kwargs):
         """
